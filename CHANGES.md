@@ -13,6 +13,7 @@ Unreleased
   - `Command.make_parser` and `Parameter.add_to_parser` are removed.
   - `Context.protected_args` always returns an empty list. The subcommand
     name and its arguments are in `Context.args`.
+  - Better error messages when parsing fails.
 
 - Option names that only become equal after `token_normalize_func`, such as
   `-v` and `-V` with a lower-casing function, raise a `TypeError` when parsing
