@@ -1116,6 +1116,32 @@ def test_custom_validation(runner):
     assert result.output == "42\n"
 
 
+@pytest.mark.parametrize(
+    ("args", "expect"),
+    [
+        (["--num", "-1"], "-1 None ()"),
+        (["--num=-1"], "-1 None ()"),
+        (["-n", "-1"], "-1 None ()"),
+        (["-n-1"], "-1 None ()"),
+        (["-vn", "-1"], "-1 None ()"),
+        (["--pair", "-1", "-2"], "None (-1, -2) ()"),
+        (["-m", "-1", "-m", "-2"], "None None (-1, -2)"),
+    ],
+)
+def test_negative_int_option_value(runner, args, expect):
+    @click.command()
+    @click.option("-n", "--num", type=int)
+    @click.option("--pair", type=int, nargs=2)
+    @click.option("-m", "--many", type=int, multiple=True)
+    @click.option("-v", is_flag=True)
+    def cli(num, pair, many, v):
+        click.echo(f"{num} {pair} {many}")
+
+    result = runner.invoke(cli, args)
+    assert not result.exception
+    assert result.output == f"{expect}\n"
+
+
 def test_callback_validates_prompt(runner, monkeypatch):
     def validate(ctx, param, value):
         if value < 0:
