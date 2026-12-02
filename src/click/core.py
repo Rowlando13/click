@@ -1633,7 +1633,10 @@ class Command:
                         # long prefix, no matching long opt
                         if not ctx.ignore_unknown_options:
                             raise NoSuchOption(
-                                original_name,
+                                name,
+                                message=_("No such option {name!r}.").format(
+                                    name=original_name
+                                ),
                                 possibilities=tables.long_opts,
                                 ctx=ctx,
                             )
@@ -2501,7 +2504,12 @@ class Group(Command):
             if _split_opt(original_name)[0]:
                 self.parse_args(ctx, args)
 
-            raise NoSuchCommand(original_name, possibilities=self.commands, ctx=ctx)
+            raise NoSuchCommand(
+                name,
+                message=_("No such command {name!r}.").format(name=original_name),
+                possibilities=self.commands,
+                ctx=ctx,
+            )
 
         return name, cmd, args[1:]
 
