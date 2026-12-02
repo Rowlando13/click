@@ -44,6 +44,18 @@ def test_invalid_option(runner):
     assert "'--foo'" in message
 
 
+def test_invalid_option_start_character(runner):
+    @click.command()
+    @click.option("fruit-name")
+    def cli(fruit_name):
+        pass
+
+    with pytest.raises(
+        ValueError, match=r"Invalid start character for option \(fruit-name\)"
+    ):
+        runner.invoke(cli, [], catch_exceptions=False)
+
+
 @pytest.mark.parametrize("deprecated", [True, "USE B INSTEAD"])
 def test_deprecated_usage(runner, deprecated):
     @click.command()

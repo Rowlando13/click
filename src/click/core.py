@@ -1511,6 +1511,14 @@ class Command:
 
                     claimed[name] = (param, original, is_secondary)
                     prefix, value = _split_opt(name)
+
+                    if not prefix:
+                        raise ValueError(
+                            _("Invalid start character for option ({option})").format(
+                                option=original
+                            )
+                        )
+
                     opt_prefixes.add(prefix[0])
 
                     if len(prefix) == 1 and len(value) == 1:
